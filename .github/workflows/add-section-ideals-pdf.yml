@@ -1,0 +1,59 @@
+name: Add Section ideals pdf
+
+on:
+  schedule:
+    - cron: "0 13 9 12 *"
+    - cron: "20,40 13 9 12 *"
+    - cron: "15 14-23 9 12 *"
+    - cron: "15 */3 10-13 12 *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Search and download only, without publishing"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: add-section-ideals-pdf
+  cancel-in-progress: false
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check date
+        id: gate
+        run: |
+          now="$(date -u +%s)"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || \
+             { [ "$now" -ge "$(date -u -d 2026-12-09T13:00:00Z +%s)" ] && [ "$now" -lt "$(date -u -d 2026-12-31T00:00:00Z +%s)" ]; }; then
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.go == 'true'
+
+      - name: Find the article on arXiv and download the pdf
+        id: arxiv
+        if: steps.gate.outputs.go == 'true'
+        run: python3 .github/scripts/add_arxiv_pdf.py . ${{ inputs.dry_run == true && 'dry' || 'run' }}
+
+      - name: Publish
+        if: steps.arxiv.outputs.found == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git rm -q .github/scripts/add_arxiv_pdf.py .github/workflows/add-section-ideals-pdf.yml
+          git add -A
+          git config user.name "Yassine Ait Mohamed"
+          git config user.email "y.aitmohamed@yahoo.com"
+          git commit -q -m "Add pdf of Section ideals and ramification of Ore extensions"
+          git push
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" >/dev/null || true
