@@ -247,7 +247,7 @@ section.page h4 { margin-top: 26px; color: var(--ink); }
   --rule: rgba(255, 255, 255, .10);
   --link: #7cc6f0;
   --link-hover: #b4e0f8;
-  --person: #f2a160;
+  --person: #6EC1F2;
   --name: #ffffff;
   --orange: #f2a160;
   --royal: #7f9bf2;
@@ -262,7 +262,7 @@ body { background: var(--bg); color: var(--text); -webkit-font-smoothing: antial
 .readbar { background: linear-gradient(90deg, #2b4fb3, #3fa3dd, #e07b24); height: 2px; }
 
 /* header */
-header.top { height: 170px; }
+header.top { height: 125px; }
 header.top h1 { font-weight: 600; letter-spacing: .02em; font-size: 40px; text-shadow: 0 2px 30px rgba(5, 8, 19, .8); }
 header.top h1::after { width: 64px; background: linear-gradient(90deg, #2b4fb3, #3fa3dd, #e07b24); }
 header.top .role { color: #b4c0d6; letter-spacing: .04em; }
@@ -328,7 +328,7 @@ ol.papers b { background-image: linear-gradient(#3fa3dd, #3fa3dd); }
 
 @media screen and (max-width: 600px) {
   section.page { padding: 28px 20px; margin-top: 24px; border-radius: 12px; }
-  header.top { height: 140px; }
+  header.top { height: 110px; }
   header.top h1 { font-size: 27px; }
 }
 
