@@ -425,3 +425,27 @@ ol.papers > li.forthcoming .veil {
 @media (prefers-reduced-motion: reduce) { ol.papers > li.forthcoming .veil { animation: none; } }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .countdown { font-family: var(--mono); font-size: 13.5px; color: var(--link); font-variant-numeric: tabular-nums; }
+
+html[data-theme="light"] {
+  --link: #1f4fae;
+  --link-hover: #e07b24;
+  --person: #2A93D5;
+  --orange: #e07b24;
+  --royal: #1f4fae;
+  --tint: rgba(31, 79, 174, .05);
+}
+html[data-theme="light"] .readbar, html[data-theme="light"] header.top h1::after { background: linear-gradient(90deg, #1f4fae, #3fa3dd, #e07b24); }
+html[data-theme="light"] .tabs .links a:hover, html[data-theme="light"] .tabs .links a[aria-current="page"] { color: #1f4fae; }
+html[data-theme="light"] .nav-mark { background: linear-gradient(90deg, #3fa3dd, #e07b24); }
+html[data-theme="light"] section.page > h1, html[data-theme="light"] section.page h3 { color: #1f4fae; }
+html[data-theme="light"] section.page h3::after { background: #e07b24; }
+html[data-theme="light"] ol.papers > li:hover::before, html[data-theme="light"] ol.papers > li.lit::before { color: #e07b24; }
+html[data-theme="light"] ol.papers b { background-image: linear-gradient(#3fa3dd, #3fa3dd); }
+html[data-theme="light"] .status.published { color: #e07b24; }
+html[data-theme="light"] .abstract .in { background: rgba(63, 163, 221, .07); }
+html[data-theme="light"] .row .what::before { border-color: #1f4fae; }
+html[data-theme="light"] .row:nth-of-type(3n+2) .what::before { border-color: #3fa3dd; }
+html[data-theme="light"] .row:nth-of-type(3n) .what::before { border-color: #e07b24; }
+html[data-theme="light"] .row:hover .what::before { background: #3fa3dd; }
+html[data-theme="light"] .portrait { box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #1f4fae, 0 0 36px 6px rgba(63, 163, 221, .25); }
+html[data-theme="light"] .copied { color: #e07b24; }
