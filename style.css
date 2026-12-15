@@ -374,7 +374,7 @@ html[data-theme="light"] {
   --rule: rgba(31, 36, 48, .10);
   --link: #1d3b6e;
   --link-hover: #2f6b4f;
-  --person: #2A93D5;
+  --person: #9C2C4E;
   --name: #1f2430;
   --orange: #2f6b4f;
   --royal: #1d3b6e;
@@ -429,7 +429,7 @@ ol.papers > li.forthcoming .veil {
 html[data-theme="light"] {
   --link: #1f4fae;
   --link-hover: #e07b24;
-  --person: #2A93D5;
+  --person: #9C2C4E;
   --orange: #e07b24;
   --royal: #1f4fae;
   --tint: rgba(31, 79, 174, .05);
@@ -449,3 +449,5 @@ html[data-theme="light"] .row:nth-of-type(3n) .what::before { border-color: #e07
 html[data-theme="light"] .row:hover .what::before { background: #3fa3dd; }
 html[data-theme="light"] .portrait { box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #1f4fae, 0 0 36px 6px rgba(63, 163, 221, .25); }
 html[data-theme="light"] .copied { color: #e07b24; }
+
+.paper-id { font-family: var(--mono); font-size: 13.5px; white-space: nowrap; }
