@@ -3,3 +3,13 @@ https://yassine-aitmohamed.github.io/research.html
 https://yassine-aitmohamed.github.io/talks.html
 https://yassine-aitmohamed.github.io/cv.html
 https://yassine-aitmohamed.github.io/teaching.html
+https://yassine-aitmohamed.github.io/Documents%20research/crossed-products-affine-line.pdf
+https://yassine-aitmohamed.github.io/Documents%20research/graded-trivial-extensions.pdf
+https://yassine-aitmohamed.github.io/Documents%20research/On_Simple_Algebras.pdf
+https://yassine-aitmohamed.github.io/Documents%20research/Note_on_sheaf_theory.pdf
+https://yassine-aitmohamed.github.io/Documents%20research/master_thesis.pdf
+https://yassine-aitmohamed.github.io/Documents%20talks/graded-derivations.pdf
+https://yassine-aitmohamed.github.io/Documents%20talks/graded-rings.pdf
+https://yassine-aitmohamed.github.io/Documents%20talks/ppt2025.pdf
+https://yassine-aitmohamed.github.io/Documents%20talks/quivers.pdf
+https://yassine-aitmohamed.github.io/Documents%20talks/roch.pdf

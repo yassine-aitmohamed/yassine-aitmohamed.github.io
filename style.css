@@ -453,3 +453,4 @@ html[data-theme="light"] .portrait { box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #1
 html[data-theme="light"] .copied { color: #e07b24; }
 
 .paper-id { font-family: var(--mono); font-size: 13.5px; white-space: nowrap; }
+@media screen and (max-width: 600px) { section.page p, .abstract { text-align: left; } }
