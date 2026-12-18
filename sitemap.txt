@@ -3,7 +3,6 @@ https://yassine-aitmohamed.github.io/research.html
 https://yassine-aitmohamed.github.io/talks.html
 https://yassine-aitmohamed.github.io/cv.html
 https://yassine-aitmohamed.github.io/teaching.html
-https://yassine-aitmohamed.github.io/map.html
 https://yassine-aitmohamed.github.io/Documents%20research/crossed-products-affine-line.pdf
 https://yassine-aitmohamed.github.io/Documents%20research/graded-trivial-extensions.pdf
 https://yassine-aitmohamed.github.io/Documents%20research/On_Simple_Algebras.pdf
