@@ -40,6 +40,8 @@ ol.papers > li::before {
   content: "[" counter(paper) "]"; position: absolute; left: -40px; width: 32px; text-align: right;
   color: var(--link); font-variant-numeric: tabular-nums; font-weight: 400; font-family: var(--mono); font-size: 14px;
 }
+ul.notes { list-style: none; padding-left: 0; margin: 0; }
+ul.notes > li { margin-bottom: 4px; }
 ol.papers b { font-family: var(--sans); font-weight: 500; font-size: 16px; color: var(--ink); }
 .paper-meta { margin-left: 20px; }
 .status { color: var(--muted); font-family: var(--mono); font-size: 13.5px; }
