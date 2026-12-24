@@ -1,9 +1,3 @@
-/* Fonts: Alegreya (text) and Vollkorn (headings), SIL Open Font License 1.1, see fonts/OFL.txt */
-@font-face { font-family: "Alegreya"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/Alegreya-Regular.woff2") format("woff2"); }
-@font-face { font-family: "Alegreya"; font-weight: 400; font-style: italic; font-display: swap; src: url("fonts/Alegreya-Italic.woff2") format("woff2"); }
-@font-face { font-family: "Alegreya"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/Alegreya-Bold.woff2") format("woff2"); }
-@font-face { font-family: "Vollkorn"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/Vollkorn-Bold.woff2") format("woff2"); }
-
 :root {
   --bg: #FFFFFF;
   --ink: #2E3238;
@@ -18,10 +12,9 @@
   --schema: 200, 40, 58;
   --schema-hi: 214, 120, 20;
   --tint: rgba(31, 58, 104, .05);
-  --title: "Vollkorn", Georgia, serif;
-  --sans: "Alegreya", Georgia, "Times New Roman", serif;
-  --serif: "Alegreya", Georgia, "Times New Roman", serif;
-  --mono: "Alegreya", Georgia, "Times New Roman", serif;
+  --sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
   color-scheme: light;
 }
 body { background: var(--bg); color: var(--text); font: 400 17px/1.6 var(--serif); margin: 0; }
@@ -491,57 +484,3 @@ html[data-theme="light"] .copied { color: #e07b24; }
 /* Name in Tifinagh above the Latin name */
 header.top .tif { margin: 0 0 6px; font: 400 17px/1.3 "Noto Sans Tifinagh", "Ebrima", sans-serif; letter-spacing: .14em; color: var(--muted); }
 @media (max-width: 600px) { header.top .tif { font-size: 15px; letter-spacing: .1em; } }
-
-/* ===== Typography ===== */
-body {
-  font-size: 21px; line-height: 1.4;
-  font-variant-numeric: oldstyle-nums proportional-nums;
-  font-kerning: normal; text-rendering: optimizeLegibility;
-}
-section.page { width: 820px; }
-section.page p, .abstract { hyphens: auto; -webkit-hyphens: auto; }
-b, strong { font-weight: 700; }
-
-/* headings */
-header.top { height: 156px; }
-header.top h1 { font: 700 42px/1.15 var(--title); letter-spacing: 0; }
-section.page > h1 { font: 700 2em/1.2 var(--title); letter-spacing: 0; }
-section.page h3, section.page h4 { font: 700 1em/1.2 var(--title); letter-spacing: 0; text-transform: none; }
-section.page h3 { margin: 2.1rem 0 1.1rem; font-size: 1.08em; }
-section.page h4 { margin-top: 1.6em; }
-
-/* menu */
-.tabs .links { gap: 40px; }
-.tabs .links a { font: 700 20px/1 var(--serif); letter-spacing: 0; text-transform: none; }
-.tabs .mini { font: 700 18px/1 var(--serif); letter-spacing: 0; }
-
-/* papers, talks and notes: titles in italic */
-ol.papers > li, ul.notes > li { margin-bottom: 16px; }
-ol.papers > li::before { font-size: 1em; font-variant-numeric: lining-nums tabular-nums; }
-ol.papers b, ul.notes b, section.page > p > b, .row[data-schema] .what b { font: italic 400 1em/1.35 var(--serif); }
-.paper-meta { margin-left: 0; }
-.status, .paper-id, .row .y, .copy, .countdown { font-size: 1em; line-height: inherit; }
-.toggle, .copied { font-size: .92em; }
-.toggle { font-variant-caps: small-caps; letter-spacing: .02em; }
-.abstract { font-size: .9em; line-height: 1.4; }
-.paper-id { font-variant-numeric: lining-nums; }
-.row .y { flex-basis: 132px; }
-.row .what b { font-weight: 700; }
-.row[data-schema] .what b { font-weight: 400; }
-.profiles a.pf { font-size: .95em; }
-
-/* books and course materials */
-.docs .t { font: 400 17px/1.22 var(--serif); hyphens: manual; }
-.docs .m { font-size: 15px; font-variant-caps: small-caps; letter-spacing: .02em; }
-
-@media screen and (max-width: 1366px) { body { font-size: 19.5px; } }
-@media screen and (max-width: 600px) {
-  body { font-size: 19px; }
-  header.top { height: 132px; }
-  header.top h1 { font-size: 29px; }
-  section.page > h1 { font-size: 1.7em; }
-  .tabs .links { gap: 24px; }
-  .tabs .links a { font-size: 18px; letter-spacing: 0; }
-}
-@media screen and (max-width: 480px) { .row .y { flex-basis: auto; } ol.papers { padding-left: 34px; } ol.papers > li::before { left: -36px; } }
-@media screen and (max-width: 600px) { .tabs .links { gap: 15px; } .tabs .links a { font-size: 17px; } }
