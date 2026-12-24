@@ -1,0 +1,21 @@
+/* Background of the home page: formulas and figures of the papers */
+body::before, body::after { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+body::before { background: url("paper.webp") center / cover no-repeat; }
+body::after {
+  --w: min(calc((100vw - 812px) / 2), calc(100vh * .4706));
+  background: url("left.webp") left center / var(--w) auto no-repeat, url("right.webp") right center / var(--w) auto no-repeat;
+  opacity: 1;
+}
+html[data-theme="light"] .wrapper::before {
+  background: linear-gradient(90deg, rgba(255,255,255,0) calc(50% - 450px), rgba(255,255,255,.84) calc(50% - 375px), rgba(255,255,255,.84) calc(50% + 375px), rgba(255,255,255,0) calc(50% + 450px));
+}
+@media screen and (max-width: 1240px) {
+  body::after { background: url("small.webp") center / auto min(100vh, 216vw) no-repeat; opacity: .3; }
+  html[data-theme="light"] .wrapper::before { background: rgba(255, 255, 255, .42); }
+}
+html[data-theme="light"] nav.tabs.stuck {
+  background: linear-gradient(180deg, rgba(255,255,255,.98) 0%, rgba(255,255,255,.95) 78%, rgba(255,255,255,0) 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent calc(50% - 480px), #000 calc(50% - 390px), #000 calc(50% + 390px), transparent calc(50% + 480px));
+  mask-image: linear-gradient(90deg, transparent calc(50% - 480px), #000 calc(50% - 390px), #000 calc(50% + 390px), transparent calc(50% + 480px));
+}
+@media print { body::before, body::after { display: none; } }
