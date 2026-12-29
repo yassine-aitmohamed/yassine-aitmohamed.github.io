@@ -566,3 +566,11 @@ ol.papers.focus > li:not(.lit) > *, ol.papers.focus > li:not(.lit)::before { opa
 section.page:has(.kw:focus) ol.papers.focus > li:not(.lit) > *, section.page:has(.kw:focus) ol.papers.focus > li:not(.lit)::before { opacity: .3; }
 html[data-theme="light"] ol.papers > li.lit::before { color: #6b6455; }
 html[data-theme="light"] section.page:has(.kw:focus) ol.papers > li.lit::before { color: #e07b24; }
+
+/* ===== Title and co-author on one line ===== */
+ol.papers .with { white-space: nowrap; }
+@media screen and (min-width: 900px) { ol.papers > li > div:first-child { margin-right: -90px; } }
+@media screen and (min-width: 800px) and (max-width: 899px) {
+  ol.papers > li > div:first-child { margin-right: -72px; font-size: 19px; }
+  ol.papers b { font-size: 21px; }
+}
