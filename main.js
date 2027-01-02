@@ -1,57 +1,6 @@
 (() => {
   const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const page = document.querySelector('section.page');
-
-  const nav = document.querySelector('nav.tabs .links'), mark = document.querySelector('.nav-mark');
-  if (nav && mark) {
-    const active = () => nav.querySelector('a[aria-current="page"]');
-    const place = a => {
-      if (!a) { mark.style.opacity = '0'; return; }
-      mark.style.left = a.offsetLeft + 'px';
-      mark.style.width = a.offsetWidth + 'px';
-      mark.style.opacity = '1';
-    };
-    mark.style.transition = 'none'; place(active()); void mark.offsetWidth; mark.style.transition = '';
-    nav.querySelectorAll('a').forEach(a => a.addEventListener('mouseenter', () => place(a)));
-    nav.addEventListener('mouseleave', () => place(active()));
-    addEventListener('resize', () => place(active()));
-    if (document.fonts) document.fonts.ready.then(() => place(active()));
-  }
-
-  const tabs = document.querySelector('nav.tabs'), sentinel = document.querySelector('.sentinel');
-  if (tabs && sentinel && 'IntersectionObserver' in window) {
-    const links = tabs.querySelector('.links'), inner = tabs.querySelector('.tabs-in');
-    const shift = () => {
-      const free = inner.clientWidth - 40 - links.offsetWidth;
-      links.style.setProperty('--shift', Math.max(0, free / 2) + 'px');
-    };
-    shift(); addEventListener('resize', shift);
-    if (document.fonts) document.fonts.ready.then(shift);
-    new IntersectionObserver(([e]) => tabs.classList.toggle('stuck', !e.isIntersecting)).observe(sentinel);
-  }
-
-  if (page && !reduce) {
-    const items = [];
-    [...page.children].forEach(c => {
-      if (c.classList.contains('portrait')) return;
-      if (c.matches('ol.papers')) items.push(...c.children); else items.push(c);
-    });
-    items.forEach((el, i) => { el.classList.add('st'); el.style.setProperty('--i', Math.min(i, 14)); });
-    page.classList.add('enter');
-
-    document.querySelectorAll('a[href$=".html"]').forEach(a => {
-      if (a.target || a.origin !== location.origin) return;
-      a.addEventListener('click', e => {
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-        if (a.pathname === location.pathname) return;
-        e.preventDefault();
-        page.classList.add('leave');
-        setTimeout(() => { location.href = a.href; }, 200);
-      });
-    });
-    addEventListener('pageshow', e => { if (e.persisted) page.classList.remove('leave'); });
-  }
 
   document.querySelectorAll('.toggle').forEach(b => {
     b.addEventListener('click', () => {
@@ -79,8 +28,7 @@
       papers.classList.remove('focus');
       papers.querySelectorAll('li.lit').forEach(li => li.classList.remove('lit'));
     };
-    k.addEventListener('mouseenter', enter); k.addEventListener('focus', enter);
-    k.addEventListener('mouseleave', leave); k.addEventListener('blur', leave);
+    k.addEventListener('focus', enter); k.addEventListener('blur', leave);
   });
 
   const copyBtn = document.getElementById('copy-email');
@@ -110,17 +58,6 @@
     a.addEventListener('pointerdown', fresh);
     a.addEventListener('click', fresh);
   });
-
-  const bar = document.querySelector('.readbar');
-  if (bar) {
-    const progress = () => {
-      const h = document.documentElement.scrollHeight - innerHeight;
-      bar.style.transform = 'scaleX(' + (h > 40 ? Math.min(1, scrollY / h) : 0) + ')';
-    };
-    addEventListener('scroll', progress, { passive: true });
-    addEventListener('resize', progress);
-    progress();
-  }
 
   const btn = document.getElementById('night');
   if (!btn) return;
